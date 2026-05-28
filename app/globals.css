@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: theme("colors.ink.950");
+  color: theme("colors.bone.50");
+}
+
+/* subtle grain on the page background */
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+/* hairline divider */
+.hairline {
+  border-color: theme("colors.ink.700");
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-signal-400 px-6 py-3 text-sm font-medium tracking-tight text-ink-950 transition-all hover:bg-signal-500 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 rounded-full border border-ink-700 px-6 py-3 text-sm font-medium tracking-tight text-bone-50 transition-all hover:border-bone-300 hover:bg-ink-800;
+}
+
+.chip {
+  @apply inline-flex items-center gap-1.5 rounded-full border border-ink-700 bg-ink-800/60 px-3 py-1 text-xs font-mono uppercase tracking-wider text-bone-300;
+}
+
+.card {
+  @apply rounded-2xl border border-ink-700 bg-ink-900/60 backdrop-blur-sm;
+}
+
+/* status pills */
+.pill {
+  @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-mono uppercase tracking-wider;
+}
+.pill-submitted { @apply bg-signal-400/15 text-signal-400 border border-signal-400/30; }
+.pill-succeeded { @apply bg-win/15 text-win border border-win/30; }
+.pill-failed    { @apply bg-loss/15 text-loss border border-loss/30; }
+.pill-pending   { @apply bg-ink-700/60 text-bone-300 border border-ink-600; }
+
+/* scrollbar polish on dark */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: theme("colors.ink.900"); }
+::-webkit-scrollbar-thumb { background: theme("colors.ink.700"); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: theme("colors.ink.600"); }
